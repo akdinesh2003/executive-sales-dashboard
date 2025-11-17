@@ -1,0 +1,44 @@
+# Commands to Push Executive Sales Dashboard to GitHub
+# Repository: https://github.com/akdinesh2003/executive-sales-dashboard
+
+# Step 1: Initialize Git Repository
+git init
+
+# Step 2: Add all files to staging
+git add .
+
+# Step 3: Create initial commit
+git commit -m "Initial commit: Executive Sales Dashboard with full features
+
+- 6 KPI cards with sparkline trends
+- Interactive charts (Revenue, Category, Regional, Funnel, Forecast)
+- Dynamic filters (Time range, Region, Chart views)
+- Real-time activity feed and sales heatmap
+- Export functionality (PDF, Excel, CSV, JSON)
+- Dark/Light mode toggle
+- Fullscreen mode and chart expansion
+- Top sales leaderboard
+- Responsive design for all devices
+- Notification panel with alerts"
+
+# Step 4: Add remote repository
+git remote add origin https://github.com/akdinesh2003/executive-sales-dashboard.git
+
+# Step 5: Rename branch to main (if needed)
+git branch -M main
+
+# Step 6: Push to GitHub
+git push -u origin main
+
+# ============================================
+# If you get an error about existing content:
+# ============================================
+# Use this command to force push (only for first time):
+# git push -u origin main --force
+
+# ============================================
+# Future Updates (after initial push):
+# ============================================
+# git add .
+# git commit -m "Your update message"
+# git push

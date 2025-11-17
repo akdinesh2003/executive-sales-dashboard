@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Sales Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h1>Sales Performance Dashboard</h1>
+                        <p class="header-subtitle">Real-time Business Intelligence • Last updated: <span
+                                id="lastUpdate"></span></p>
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <button class="icon-btn" id="refreshBtn" title="Refresh Data">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="icon-btn" id="notificationBtn" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="icon-btn" id="themeToggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <select class="filter-select" id="timeRange">
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month" selected>This Month</option>
+                        <option value="quarter">This Quarter</option>
+                        <option value="year">This Year</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                    <select class="filter-select" id="region">
+                        <option value="all">All Regions</option>
+                        <option value="north">North America</option>
+                        <option value="europe">Europe</option>
+                        <option value="asia">Asia Pacific</option>
+                        <option value="latam">Latin America</option>
+                        <option value="mena">Middle East & Africa</option>
+                    </select>
+                    <button class="export-btn" id="exportBtn">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                    <button class="icon-btn" id="fullscreenBtn" title="Fullscreen">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPI Cards -->
+        <section class="kpi-section">
+            <div class="kpi-card" data-kpi="revenue">
+                <div class="kpi-icon revenue">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3>Total Revenue</h3>
+                    <p class="kpi-value" id="totalRevenue">$2,487,350</p>
+                    <span class="kpi-change positive">
+                        <i class="fas fa-arrow-up"></i> +12.5% MoM
+                    </span>
+                    <div class="kpi-sparkline">
+                        <canvas id="sparklineRevenue"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="kpi-card" data-kpi="orders">
+                <div class="kpi-icon orders">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3>Total Orders</h3>
+                    <p class="kpi-value" id="totalOrders">1,847</p>
+                    <span class="kpi-change positive">
+                        <i class="fas fa-arrow-up"></i> +8.3% MoM
+                    </span>
+                    <div class="kpi-sparkline">
+                        <canvas id="sparklineOrders"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="kpi-card" data-kpi="aov">
+                <div class="kpi-icon avg-order">
+                    <i class="fas fa-receipt"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3>Avg Order Value</h3>
+                    <p class="kpi-value" id="avgOrder">$1,347</p>
+                    <span class="kpi-change positive">
+                        <i class="fas fa-arrow-up"></i> +3.8% MoM
+                    </span>
+                    <div class="kpi-sparkline">
+                        <canvas id="sparklineAOV"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="kpi-card" data-kpi="conversion">
+                <div class="kpi-icon conversion">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3>Conversion Rate</h3>
+                    <p class="kpi-value" id="conversionRate">3.84%</p>
+                    <span class="kpi-change positive">
+                        <i class="fas fa-arrow-up"></i> +0.4% MoM
+                    </span>
+                    <div class="kpi-sparkline">
+                        <canvas id="sparklineConversion"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="kpi-card" data-kpi="customers">
+                <div class="kpi-icon customers">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3>Active Customers</h3>
+                    <p class="kpi-value" id="activeCustomers">12,458</p>
+                    <span class="kpi-change positive">
+                        <i class="fas fa-arrow-up"></i> +15.2% MoM
+                    </span>
+                    <div class="kpi-sparkline">
+                        <canvas id="sparklineCustomers"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="kpi-card" data-kpi="margin">
+                <div class="kpi-icon margin">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3>Profit Margin</h3>
+                    <p class="kpi-value" id="profitMargin">42.3%</p>
+                    <span class="kpi-change negative">
+                        <i class="fas fa-arrow-down"></i> -1.2% MoM
+                    </span>
+                    <div class="kpi-sparkline">
+                        <canvas id="sparklineMargin"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="chart-container large">
+                <div class="chart-header">
+                    <h2><i class="fas fa-chart-area"></i> Revenue Trend Analysis</h2>
+                    <div class="chart-controls">
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="dot current"></span>2024</span>
+                            <span class="legend-item"><span class="dot previous"></span>2023</span>
+                            <span class="legend-item"><span class="dot target"></span>Target</span>
+                        </div>
+                        <select class="chart-filter" id="revenueView">
+                            <option value="monthly">Monthly</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="daily">Daily</option>
+                        </select>
+                    </div>
+                </div>
+                <canvas id="revenueChart"></canvas>
+            </div>
+
+            <div class="chart-container medium">
+                <div class="chart-header">
+                    <h2><i class="fas fa-layer-group"></i> Revenue by Category</h2>
+                    <button class="chart-expand"><i class="fas fa-expand"></i></button>
+                </div>
+                <canvas id="categoryChart"></canvas>
+                <div class="category-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Top Category</span>
+                        <span class="stat-value">Software (35%)</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Growth Leader</span>
+                        <span class="stat-value">Services (+28%)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Section -->
+        <section class="bottom-section">
+            <div class="chart-container medium">
+                <div class="chart-header">
+                    <h2><i class="fas fa-globe-americas"></i> Regional Performance</h2>
+                    <select class="chart-filter" id="regionMetric">
+                        <option value="revenue">Revenue</option>
+                        <option value="orders">Orders</option>
+                        <option value="growth">Growth %</option>
+                    </select>
+                </div>
+                <canvas id="regionChart"></canvas>
+                <div class="region-summary">
+                    <div class="summary-item">
+                        <i class="fas fa-trophy"></i>
+                        <div>
+                            <span class="summary-label">Top Region</span>
+                            <span class="summary-value">North America</span>
+                        </div>
+                    </div>
+                    <div class="summary-item">
+                        <i class="fas fa-rocket"></i>
+                        <div>
+                            <span class="summary-label">Fastest Growing</span>
+                            <span class="summary-value">Asia Pacific (+24%)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="chart-header">
+                    <h2><i class="fas fa-star"></i> Top Performing Products</h2>
+                    <div class="table-controls">
+                        <input type="text" class="search-input" placeholder="Search products..." id="productSearch">
+                        <button class="icon-btn"><i class="fas fa-filter"></i></button>
+                    </div>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Product</th>
+                            <th>Revenue</th>
+                            <th>Units</th>
+                            <th>Growth</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTable">
+                        <tr>
+                            <td>1</td>
+                            <td>
+                                <div class="product-cell">
+                                    <span class="product-name">Enterprise Suite Pro</span>
+                                    <span class="product-category">Software</span>
+                                </div>
+                            </td>
+                            <td class="revenue-cell">$487,250</td>
+                            <td>1,247</td>
+                            <td class="positive"><i class="fas fa-arrow-up"></i> +15.2%</td>
+                            <td><span class="status-badge trending">Trending</span></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>
+                                <div class="product-cell">
+                                    <span class="product-name">Analytics Platform</span>
+                                    <span class="product-category">Software</span>
+                                </div>
+                            </td>
+                            <td class="revenue-cell">$392,840</td>
+                            <td>892</td>
+                            <td class="positive"><i class="fas fa-arrow-up"></i> +22.8%</td>
+                            <td><span class="status-badge hot">Hot</span></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>
+                                <div class="product-cell">
+                                    <span class="product-name">Cloud Storage Plus</span>
+                                    <span class="product-category">Services</span>
+                                </div>
+                            </td>
+                            <td class="revenue-cell">$318,560</td>
+                            <td>2,145</td>
+                            <td class="positive"><i class="fas fa-arrow-up"></i> +8.4%</td>
+                            <td><span class="status-badge stable">Stable</span></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>
+                                <div class="product-cell">
+                                    <span class="product-name">Security Bundle</span>
+                                    <span class="product-category">Software</span>
+                                </div>
+                            </td>
+                            <td class="revenue-cell">$276,190</td>
+                            <td>734</td>
+                            <td class="negative"><i class="fas fa-arrow-down"></i> -3.1%</td>
+                            <td><span class="status-badge declining">Declining</span></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>
+                                <div class="product-cell">
+                                    <span class="product-name">Collaboration Tools</span>
+                                    <span class="product-category">Software</span>
+                                </div>
+                            </td>
+                            <td class="revenue-cell">$241,680</td>
+                            <td>1,089</td>
+                            <td class="positive"><i class="fas fa-arrow-up"></i> +11.7%</td>
+                            <td><span class="status-badge trending">Trending</span></td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>
+                                <div class="product-cell">
+                                    <span class="product-name">Data Backup Pro</span>
+                                    <span class="product-category">Services</span>
+                                </div>
+                            </td>
+                            <td class="revenue-cell">$198,420</td>
+                            <td>1,567</td>
+                            <td class="positive"><i class="fas fa-arrow-up"></i> +18.9%</td>
+                            <td><span class="status-badge hot">Hot</span></td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>
+                                <div class="product-cell">
+                                    <span class="product-name">Network Infrastructure</span>
+                                    <span class="product-category">Hardware</span>
+                                </div>
+                            </td>
+                            <td class="revenue-cell">$187,930</td>
+                            <td>423</td>
+                            <td class="positive"><i class="fas fa-arrow-up"></i> +5.6%</td>
+                            <td><span class="status-badge stable">Stable</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sales Funnel & Performance Metrics -->
+        <section class="analytics-section">
+            <div class="funnel-container">
+                <div class="chart-header">
+                    <h2><i class="fas fa-filter"></i> Sales Funnel</h2>
+                    <button class="chart-expand"><i class="fas fa-expand"></i></button>
+                </div>
+                <canvas id="funnelChart"></canvas>
+                <div class="funnel-metrics">
+                    <div class="funnel-metric">
+                        <span class="metric-label">Conversion Rate</span>
+                        <span class="metric-value">3.84%</span>
+                    </div>
+                    <div class="funnel-metric">
+                        <span class="metric-label">Drop-off Rate</span>
+                        <span class="metric-value">96.16%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="heatmap-container">
+                <div class="chart-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Sales Heatmap</h2>
+                    <select class="chart-filter" id="heatmapPeriod">
+                        <option value="week">This Week</option>
+                        <option value="month" selected>This Month</option>
+                    </select>
+                </div>
+                <div id="heatmapGrid" class="heatmap-grid"></div>
+            </div>
+
+            <div class="performance-container">
+                <div class="chart-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Performance Metrics</h2>
+                </div>
+                <div class="performance-gauges">
+                    <div class="gauge-item">
+                        <canvas id="gaugeRevenue"></canvas>
+                        <span class="gauge-label">Revenue Goal</span>
+                    </div>
+                    <div class="gauge-item">
+                        <canvas id="gaugeOrders"></canvas>
+                        <span class="gauge-label">Orders Goal</span>
+                    </div>
+                    <div class="gauge-item">
+                        <canvas id="gaugeCustomers"></canvas>
+                        <span class="gauge-label">Customer Goal</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Insights Section -->
+        <section class="insights-section">
+            <div class="insight-card">
+                <div class="insight-header">
+                    <h2><i class="fas fa-lightbulb"></i> Key Insights</h2>
+                </div>
+                <div class="insight-list">
+                    <div class="insight-item">
+                        <i class="fas fa-check-circle insight-icon success"></i>
+                        <div class="insight-content">
+                            <h4>Strong Q4 Performance</h4>
+                            <p>Revenue exceeded target by 12.5%, driven by enterprise software sales</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <i class="fas fa-exclamation-triangle insight-icon warning"></i>
+                        <div class="insight-content">
+                            <h4>Security Bundle Declining</h4>
+                            <p>Consider promotional campaign or product refresh to boost sales</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <i class="fas fa-chart-line insight-icon info"></i>
+                        <div class="insight-content">
+                            <h4>Asia Pacific Growth</h4>
+                            <p>24% YoY growth presents expansion opportunity in the region</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="forecast-card">
+                <div class="insight-header">
+                    <h2><i class="fas fa-crystal-ball"></i> Revenue Forecast</h2>
+                </div>
+                <canvas id="forecastChart"></canvas>
+                <div class="forecast-summary">
+                    <div class="forecast-item">
+                        <span class="forecast-label">Next Month Projection</span>
+                        <span class="forecast-value">$2.78M</span>
+                        <span class="forecast-confidence">95% confidence</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real-time Activity Feed -->
+        <section class="activity-section">
+            <div class="activity-feed">
+                <div class="chart-header">
+                    <h2><i class="fas fa-stream"></i> Live Activity Feed</h2>
+                    <button class="icon-btn" id="pauseActivity">
+                        <i class="fas fa-pause"></i>
+                    </button>
+                </div>
+                <div id="activityList" class="activity-list"></div>
+            </div>
+
+            <div class="leaderboard-container">
+                <div class="chart-header">
+                    <h2><i class="fas fa-trophy"></i> Top Sales Reps</h2>
+                    <select class="chart-filter" id="leaderboardPeriod">
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month" selected>This Month</option>
+                    </select>
+                </div>
+                <div class="leaderboard-list">
+                    <div class="leaderboard-item rank-1">
+                        <div class="rank-badge">1</div>
+                        <div class="rep-info">
+                            <span class="rep-name">Sarah Johnson</span>
+                            <span class="rep-sales">$487K</span>
+                        </div>
+                        <div class="rep-progress">
+                            <div class="progress-bar" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="leaderboard-item rank-2">
+                        <div class="rank-badge">2</div>
+                        <div class="rep-info">
+                            <span class="rep-name">Michael Chen</span>
+                            <span class="rep-sales">$423K</span>
+                        </div>
+                        <div class="rep-progress">
+                            <div class="progress-bar" style="width: 82%"></div>
+                        </div>
+                    </div>
+                    <div class="leaderboard-item rank-3">
+                        <div class="rank-badge">3</div>
+                        <div class="rep-info">
+                            <span class="rep-name">Emily Rodriguez</span>
+                            <span class="rep-sales">$398K</span>
+                        </div>
+                        <div class="rep-progress">
+                            <div class="progress-bar" style="width: 77%"></div>
+                        </div>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="rank-badge">4</div>
+                        <div class="rep-info">
+                            <span class="rep-name">David Kim</span>
+                            <span class="rep-sales">$356K</span>
+                        </div>
+                        <div class="rep-progress">
+                            <div class="progress-bar" style="width: 69%"></div>
+                        </div>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="rank-badge">5</div>
+                        <div class="rep-info">
+                            <span class="rep-name">Jessica Taylor</span>
+                            <span class="rep-sales">$334K</span>
+                        </div>
+                        <div class="rep-progress">
+                            <div class="progress-bar" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modals -->
+    <div id="exportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-download"></i> Export Dashboard Data</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <label class="export-option">
+                        <input type="checkbox" checked> KPI Metrics
+                    </label>
+                    <label class="export-option">
+                        <input type="checkbox" checked> Revenue Charts
+                    </label>
+                    <label class="export-option">
+                        <input type="checkbox" checked> Product Data
+                    </label>
+                    <label class="export-option">
+                        <input type="checkbox" checked> Regional Performance
+                    </label>
+                </div>
+                <div class="export-format">
+                    <label>Export Format:</label>
+                    <select id="exportFormat">
+                        <option value="pdf">PDF Report</option>
+                        <option value="excel">Excel Spreadsheet</option>
+                        <option value="csv">CSV Data</option>
+                        <option value="json">JSON Data</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelExport">Cancel</button>
+                <button class="btn-primary" id="confirmExport">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notificationPanel" class="notification-panel">
+        <div class="notification-header">
+            <h3>Notifications</h3>
+            <button class="notification-close">&times;</button>
+        </div>
+        <div class="notification-list">
+            <div class="notification-item unread">
+                <i class="fas fa-exclamation-circle"></i>
+                <div class="notification-content">
+                    <h4>Revenue Target Achieved</h4>
+                    <p>Monthly revenue exceeded target by 12.5%</p>
+                    <span class="notification-time">5 minutes ago</span>
+                </div>
+            </div>
+            <div class="notification-item unread">
+                <i class="fas fa-chart-line"></i>
+                <div class="notification-content">
+                    <h4>Asia Pacific Growth</h4>
+                    <p>Region showing 24% YoY growth</p>
+                    <span class="notification-time">1 hour ago</span>
+                </div>
+            </div>
+            <div class="notification-item unread">
+                <i class="fas fa-warning"></i>
+                <div class="notification-content">
+                    <h4>Security Bundle Declining</h4>
+                    <p>Product sales down 3.1% this month</p>
+                    <span class="notification-time">3 hours ago</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
