@@ -191,9 +191,6 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 - [Font Awesome](https://fontawesome.com/) - Icon library
 - Inspired by Tableau and modern BI tools
 
-## 📧 Contact
-
-Your Name - [@yourtwitter](https://twitter.com/yourtwitter)
 
 Project Link: [https://github.com/yourusername/executive-sales-dashboard](https://github.com/yourusername/executive-sales-dashboard)
 
@@ -201,4 +198,6 @@ Project Link: [https://github.com/yourusername/executive-sales-dashboard](https:
 
 ⭐ **Star this repo if you find it helpful!**
 
-Made with ❤️ for the business intelligence community
+## Author
+
+AK DINESH https://github.com/akdinesh2003
